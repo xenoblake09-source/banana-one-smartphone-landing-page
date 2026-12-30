@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-titanium: #c8cdd2;
+  --color-silver: #e9ecef;
+  --color-graphite: #24272b;
+  --color-ink: #08090b;
+  --color-tech: #6c8fff;
+  --color-banana: #ffd23f;
+  --color-ripe: #f2b000;
+  --color-cream: #fff6d1;
+
+  --font-display: "Outfit", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-flow: flow 2.4s linear infinite;
+  --animate-glow: glow 5s ease-in-out infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes flow {
+    to { stroke-dashoffset: -96; }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    background: #ffffff;
+    color: var(--color-graphite);
+    text-rendering: optimizeLegibility;
+  }
+  html, body {
+    overflow-x: clip;
+  }
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  button, a, [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-tech);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-banana);
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+  }
+  .accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  /* clip box for text mask reveals */
+  .mask {
+    display: block;
+    overflow: hidden;
+    padding: 0.04em 0.12em 0.26em;
+    margin: -0.04em -0.12em -0.26em;
+  }
+  .gold-text {
+    background: linear-gradient(100deg, #c27f00 0%, #e9a200 40%, #f7b90f 60%, #cc8800 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .gold-text-bright {
+    background: linear-gradient(100deg, #f2ad00 0%, #ffcb1f 35%, #ffe680 55%, #f5b400 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .steel-text {
+    background: linear-gradient(180deg, #ffffff 20%, #c8cdd2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: rgb(255 255 255 / 0.68);
+    border: 1px solid rgb(255 255 255 / 0.75);
+    box-shadow: 0 10px 40px -12px rgb(8 9 11 / 0.18), 0 0 0 1px rgb(200 205 210 / 0.35);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+  }
+  .product-shadow {
+    filter: drop-shadow(0 40px 45px rgb(8 9 11 / 0.22)) drop-shadow(0 10px 14px rgb(8 9 11 / 0.14));
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
